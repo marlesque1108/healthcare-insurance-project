@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Health Insurance Platform (HIP) — Contoso Health Plan
 
 An end-to-end claims and member analytics platform for a fictional health plan, built on Azure. It is the course project for **Build a Health Insurance Analytics Platform on Azure**.
@@ -47,3 +48,6 @@ az login
 ```
 
 The course walks through every step and gives the expected result of each.
+=======
+# healthcare-insurance-project
+>>>>>>> cfdba755554fde09c3bdb2d162fa63bb28f3ca03
