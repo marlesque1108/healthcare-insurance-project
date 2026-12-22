@@ -1,0 +1,32 @@
+// Power BI measures - paste each one with Modeling > New measure.
+// Tables come from the Synapse views (rpt.*) in DirectQuery mode. Divide totals; never average a rate column.
+
+// ---- Executive: agg_financials_monthly, agg_mlr_annual -----------------------------------------
+Member Months = SUM ( agg_financials_monthly[member_months] )
+Premium = SUM ( agg_financials_monthly[premium] )
+Allowed = SUM ( agg_financials_monthly[allowed] )
+Paid = SUM ( agg_financials_monthly[paid] )
+PMPM Allowed = DIVIDE ( [Allowed], [Member Months] )                       // Currency
+PMPM Paid = DIVIDE ( [Paid], [Member Months] )                             // Currency
+Premium PMPM = DIVIDE ( [Premium], [Member Months] )                       // Currency
+MLR Paid to Date = DIVIDE ( [Paid], [Premium] )                            // Percentage, 1 decimal
+MLR Completed = DIVIDE ( SUM ( agg_mlr_annual[estimated_incurred] ), SUM ( agg_mlr_annual[premium] ) )
+IBNR Reserve = SUM ( agg_mlr_annual[ibnr] )                                // Currency
+
+// ---- Medical economics: agg_utilization_monthly ------------------------------------------------
+Util Member Months = SUM ( agg_utilization_monthly[member_months] )
+Admits per 1000 = DIVIDE ( SUM ( agg_utilization_monthly[ip_admits] ), [Util Member Months] ) * 12000
+ER Visits per 1000 = DIVIDE ( SUM ( agg_utilization_monthly[er_visits] ), [Util Member Months] ) * 12000
+Office Visits per 1000 = DIVIDE ( SUM ( agg_utilization_monthly[office_visits] ), [Util Member Months] ) * 12000
+
+// ---- Claims operations: agg_adjudication_monthly -----------------------------------------------
+Adjudicated Lines = SUM ( agg_adjudication_monthly[lines] )
+Denied Lines = CALCULATE ( [Adjudicated Lines], agg_adjudication_monthly[line_status] = "DENIED" )
+Denial Rate = DIVIDE ( [Denied Lines], [Adjudicated Lines] )               // Percentage, 1 decimal
+
+// ---- Quality and program integrity ---------------------------------------------------------------
+HbA1c Testing Rate = DIVIDE ( SUM ( hedis_diabetes_hba1c[numerator] ), SUM ( hedis_diabetes_hba1c[denominator] ) )
+Duplicate Overpayment = SUM ( fwa_duplicate_payments[overpayment] )        // Currency
+PA Requests = SUM ( pa_turnaround_monthly[requests] )
+PA Approval Rate = DIVIDE ( SUM ( pa_turnaround_monthly[approved] ), [PA Requests] )
+PA On-Time Rate = DIVIDE ( SUM ( pa_turnaround_monthly[on_time] ), [PA Requests] )

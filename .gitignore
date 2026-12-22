@@ -1,0 +1,6 @@
+# Generated synthetic payer data (reproducible with scripts/generate-data.ps1)
+data/
+
+# Per-participant deployment outputs (subscription and resource ids)
+outputs.json
+powerbi/hip-serving.pbids
