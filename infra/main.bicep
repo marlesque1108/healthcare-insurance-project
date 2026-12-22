@@ -92,7 +92,7 @@ resource law 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   tags: tags
   properties: {
     sku: { name: 'PerGB2018' }
-    retentionInDays: 30 // first 31 days of retention are free
+    retentionInDays: 60 // first 31 days of retention are free
     workspaceCapping: { dailyQuotaGb: json('0.1') } // demo cost cap: stops ingestion after 100 MB/day
   }
 }
